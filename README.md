@@ -16,9 +16,9 @@
 
 ## Tech Stack
 
-- **MongoDB + Mongoose** (`server/src/models/`)
-- **Express.js** REST API (`server/src/routes/`)
-- **React 18 + Vite + React Router** (`client/src/`)
+- **MongoDB + Mongoose** (`backend/src/models/`)
+- **Express.js** REST API (`backend/src/routes/`)
+- **React 18 + Vite + React Router** (`frontend/src/`)
 - **Node.js** ES Modules
 
 ## Project Structure
@@ -26,7 +26,7 @@
 ```
 DailyFlip/
 ├── package.json              # Root runner scripts (concurrently)
-├── server/
+├── backend/
 │   ├── .env.example          # Environment config template
 │   ├── package.json
 │   └── src/
@@ -36,9 +36,9 @@ DailyFlip/
 │       ├── models/           # User, Activity, Task, Habit, FocusSession, Journal
 │       ├── routes/           # auth, activities, tasks, habits, focus, journals, analytics, templates
 │       └── utils/dates.js
-└── client/
+└── frontend/
     ├── index.html
-    ├── vite.config.js        # Proxies /api -> http://localhost:5000
+    ├── vite.config.js        # Proxies /api -> http://localhost:5001
     ├── package.json
     └── src/
         ├── App.jsx
@@ -58,7 +58,7 @@ DailyFlip/
 
 ## Setup & Run
 
-1. **Install dependencies** (root, server, and client):
+1. **Install dependencies** (root, backend, and frontend):
    ```bash
    npm install
    npm run install:all
@@ -66,9 +66,9 @@ DailyFlip/
 
 2. **Configure environment variables**:
    ```bash
-   cp server/.env.example server/.env
+   cp backend/.env.example backend/.env
    ```
-   Edit `server/.env` and set your `MONGODB_URI` and a strong `JWT_SECRET`.
+   Edit `backend/.env` and set your `MONGODB_URI` and a strong `JWT_SECRET`.
 
 3. **Start both backend and frontend in dev mode**:
    ```bash
@@ -76,6 +76,15 @@ DailyFlip/
    ```
    - Frontend: `http://localhost:5173`
    - Backend API: `http://localhost:5001` (health check: `http://localhost:5001/api/health`)
+
+You can also run each folder independently:
+```bash
+# Terminal 1 — Backend
+cd backend && npm run dev
+
+# Terminal 2 — Frontend
+cd frontend && npm run dev
+```
 
 ## Production Build
 
